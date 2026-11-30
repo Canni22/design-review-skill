@@ -1,3 +1,5 @@
+<a href="https://github.com/Canni22/design-review-skill"><img src=".github/social-preview.png" alt="Design Review: a skill for Claude Code that reviews interfaces like a senior designer, by Canni at Code Labor"></a>
+
 # Design Review Skill
 
 A skill for Claude Code that reviews user interfaces like a senior designer: it finds what hurts clarity and usability, explains why, and gives fixes with concrete values.
