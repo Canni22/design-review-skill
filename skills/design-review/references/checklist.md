@@ -49,6 +49,10 @@ Numbers are starting points that work for most interfaces. A deliberate brand de
 - Feedback within about 100 ms for direct actions; show progress for anything that takes longer than about 1 second.
 - Destructive actions ask for confirmation or offer undo.
 - **4.1.3 Status Messages:** messages that appear without a focus change (saved, error, results updated) are announced to screen readers through a live region.
+- **2.4.3 Focus Order:** when the focused element is removed or hidden (a dialog closes, an "Approve" button disappears after the click), focus moves to a sensible place instead of falling back to the page.
+- New controls that appear in a scrolling area (a chat log, a list) are scrolled into view.
+- User input is never lost: if an action is refused (busy, offline, validation), the typed text stays and the reason is shown.
+- State is announced once: a toggle uses `aria-pressed` or `aria-checked` with a stable label, and does not also change its label to the state ("Mute" / "Unmute" plus `aria-pressed` says it twice).
 
 ## 6. Forms
 
@@ -75,6 +79,7 @@ Numbers are starting points that work for most interfaces. A deliberate brand de
 - Error messages say what went wrong and what to do next, without blame.
 - Headings describe the content below them (**2.4.6 Headings and Labels**).
 - Links make sense out of context; avoid "click here".
+- **2.5.3 Label in Name:** the accessible name of a control starts with its visible text. A button that shows "Play" must not be named only "Start audio preview", because voice control users say what they see.
 
 ## 9. Consistency
 
@@ -82,6 +87,7 @@ Numbers are starting points that work for most interfaces. A deliberate brand de
 - One icon style (outline or filled, one stroke width, one corner style).
 - The same component looks and behaves the same everywhere.
 - Platform conventions are followed where users expect them (navigation, back behavior, system controls).
+- Watch for CSS side effects: a global rule (for example `:focus-visible { border-radius: 6px }`) can override a component's own shape or color in one state only. Compare computed styles across states.
 
 ## 10. Responsiveness and zoom
 

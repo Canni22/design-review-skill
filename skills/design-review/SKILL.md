@@ -18,8 +18,12 @@ Before judging, know what you are looking at. Ask only if it is not clear from t
 ## 2. Look at the real thing
 
 - **Screenshot or image:** read it carefully. Contrast values from a screenshot are estimates: say so.
-- **Code:** read the components and the styles they use (CSS, Tailwind classes, theme tokens). Compute contrast from the actual color values.
-- **Running app:** if you can open or screenshot it, do it, at desktop width and at 320 to 390 px.
+- **Code:** read the components and the styles they use (CSS, Tailwind classes, theme tokens), including the scripts that add or change elements at runtime.
+- **Running app:** if you can open or screenshot it, do it, at desktop width and at 320 to 390 px, in light and dark mode.
+
+**Drive every state, not just the first screen.** The worst problems usually hide in states that a static look never shows. Go through empty, loading or busy, error, success, offline or queued, long content, and "user acts while the app is busy". For each, check what happens to the user's input, to keyboard focus and to scroll position. Use a browser tool or a headless browser (for example Playwright or Chrome DevTools Protocol) if one is available; otherwise trace the code paths by reading them.
+
+**Build a contrast matrix, not a token list.** Check every text and icon color against every surface it actually lands on: text inside colored bubbles or buttons, elements added by JavaScript, anything with `opacity` (blend it first), and browser defaults such as placeholder text, `accent-color` and default focus rings.
 
 ## 3. Check in this order
 
@@ -46,18 +50,25 @@ Use this structure:
 Two or three sentences: what works, the biggest problem, the overall direction.
 
 ## Top 3 fixes
-1. **[Area] What to change.** Why it matters. Fix: concrete values or code.
+1. **[Area] What to change.** Why it matters. Fix: concrete values or code (a short code block is fine here).
 2. …
 3. …
 
 ## All findings
 | Severity | Area | Finding | Why | Fix |
 |---|---|---|---|---|
-| Blocker | Color and contrast | Body text #9CA3AF on #FFFFFF is 2.5:1 | WCAG 1.4.3 needs 4.5:1 | Use #4B5563 (7.6:1) |
+| Blocker · WCAG | Color and contrast | Body text #9CA3AF on #FFFFFF is 2.5:1 | WCAG 1.4.3 needs 4.5:1 | Use #4B5563 (7.6:1) |
 
 ## What's working
 Short list, so it is clear what to keep.
+
+## Method and assumptions
+One or two lines: what was checked in a running browser, what was read from code, what could not be verified.
 ```
+
+**Top 3 = the highest impact on users**, whatever their severity label. A bug that deletes what the user typed can outrank a contrast failure. **Tag every WCAG failure** with "· WCAG" in the severity column, so they are easy to find for an audit.
+
+**At most 15 rows in "All findings".** If there are more, group similar small issues into one row (for example "Spacing values off the 4 px scale: 0.35, 0.45, 0.9 rem").
 
 Severity:
 
