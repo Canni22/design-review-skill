@@ -50,7 +50,7 @@ The full checklist is in [`skills/design-review/references/checklist.md`](skills
 
 ---
 
-<sub>Made by [Canni](https://github.com/Canni22), designer and sound specialist at
+<sub>Made by [Canni](https://github.com/Canni22), design engineer at
 [Code Labor](https://code-labor.com/?utm_source=github&utm_medium=repo&utm_campaign=design-review-skill):
 AI solutions, apps & software, built secure, ready to use.
 Accessibility (ADA & WCAG) and UI/UX design for your product? [Talk to us](https://code-labor.com/?utm_source=github&utm_medium=repo&utm_campaign=design-review-skill#kontakt).</sub>
